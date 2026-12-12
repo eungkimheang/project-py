@@ -1,0 +1,32 @@
+[
+    {
+        "id": "T001",
+        "number": 1,
+        "capacity": 2,
+        "status": "Available"
+    },
+    {
+        "id": "T002",
+        "number": 2,
+        "capacity": 4,
+        "status": "Available"
+    },
+    {
+        "id": "T003",
+        "number": 3,
+        "capacity": 4,
+        "status": "Available"
+    },
+    {
+        "id": "T004",
+        "number": 4,
+        "capacity": 6,
+        "status": "Available"
+    },
+    {
+        "id": "T20261212203023453093",
+        "number": 5,
+        "capacity": 4,
+        "status": "Available"
+    }
+]

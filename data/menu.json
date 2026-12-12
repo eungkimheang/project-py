@@ -1,0 +1,30 @@
+[
+    {
+        "id": "M001",
+        "name": "Fried Rice",
+        "category": "Main Course",
+        "price": 12000,
+        "available": true
+    },
+    {
+        "id": "M002",
+        "name": "Chicken Soup",
+        "category": "Soup",
+        "price": 10000,
+        "available": true
+    },
+    {
+        "id": "M003",
+        "name": "Iced Coffee",
+        "category": "Drink",
+        "price": 7000,
+        "available": true
+    },
+    {
+        "id": "M004",
+        "name": "French Fries",
+        "category": "Snack",
+        "price": 8000,
+        "available": true
+    }
+]

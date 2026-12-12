@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Tables | Restaurant Manager{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-1">Table Management</h2><p class="text-muted mb-4">Manage seating and table availability</p>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body">
+<form method="post" class="row g-2 align-items-end"><div class="col-sm-4"><label class="form-label">Table Number</label><input class="form-control" type="number" min="1" name="number" required></div>
+<div class="col-sm-4"><label class="form-label">Capacity (seats)</label><input class="form-control" type="number" min="1" name="capacity" required></div><div class="col-sm-4"><button class="btn btn-primary">+ Add Table</button></div></form></div></div>
+<div class="row g-3">
+{% for table in tables %}
+<div class="col-sm-6 col-lg-3"><div class="table-card">
+<div class="d-flex justify-content-between align-items-center"><h4 class="mb-0">Table {{ table.number }}</h4><span class="badge {% if table.status == 'Available' %}bg-success{% elif table.status == 'Occupied' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ table.status }}</span></div>
+<p class="text-muted mt-2 mb-3">{{ table.capacity }} seats</p>
+<form method="post" action="{{ url_for('table_status', table_id=table.id) }}"><select class="form-select form-select-sm mb-2" name="status"><option {% if table.status == 'Available' %}selected{% endif %}>Available</option><option {% if table.status == 'Occupied' %}selected{% endif %}>Occupied</option><option {% if table.status == 'Reserved' %}selected{% endif %}>Reserved</option></select><button class="btn btn-sm btn-outline-primary w-100">Update Status</button></form>
+</div></div>
+{% else %}<p class="text-muted">No tables added yet.</p>{% endfor %}
+</div>
+{% endblock %}

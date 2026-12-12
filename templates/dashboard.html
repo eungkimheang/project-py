@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Restaurant Manager{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div><h2 class="fw-bold mb-1">Dashboard</h2><p class="text-muted mb-0">Restaurant overview for today</p></div>
+  <a class="btn btn-primary" href="{{ url_for('order_new') }}">Create New Order</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-label">Menu Items</div><div class="stat-value">{{ menu_count }}</div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-label">Total Tables</div><div class="stat-value">{{ table_count }}</div><small>{{ available_tables }} available</small></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-label">Today's Orders</div><div class="stat-value">{{ today_orders }}</div><small>{{ pending_orders }} pending overall</small></div></div>
+  <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-label">Today's Revenue</div><div class="stat-value fs-3">{{ "{:,}".format(today_revenue) }}៛</div></div></div>
+</div>
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white py-3"><h5 class="mb-0">Recent Orders</h5></div>
+  <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Table</th><th>Total</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for order in recent_orders %}
+      <tr><td>{{ order.id }}</td><td>{{ order.date }}</td><td>{{ order.customer }}</td><td>{{ order.table_number }}</td><td>{{ "{:,}".format(order.total) }}៛</td>
+      <td><span class="badge status-{{ order.status|lower }}">{{ order.status }}</span></td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('order_detail', order_id=order.id) }}">View</a></td></tr>
+    {% else %}<tr><td colspan="7" class="text-center text-muted py-4">No orders yet.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}
